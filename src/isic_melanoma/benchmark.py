@@ -1,7 +1,5 @@
 """Vòng lặp benchmark: các backbone x các seed, ghi CSV, tổng hợp mean ± std, chọn backbone tốt nhất.
 
-Đặt file này tại: src/<package_name>/benchmark.py
-
 Chạy:
     uv run python -m <package_name>.benchmark
     uv run python -m <package_name>.benchmark --backbones resnet18 --seeds 0 1

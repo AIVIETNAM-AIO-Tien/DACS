@@ -1,11 +1,7 @@
-"""Huấn luyện MỘT lần chạy (một backbone, một seed), chỉ train classifier head.
-
-Đặt file này tại: src/<package_name>/train.py
-
+"""MỘT lần chạy (một backbone, một seed), train classifier head.
 Nguyên tắc:
-- Chọn epoch tốt nhất bằng VALIDATION (cfg.selection_metric), không dùng test.
-- Ngưỡng phân loại chọn trên validation (Youden) rồi áp dụng cho test.
-- Lưu checkpoint của head và dự đoán val/test để phân tích lỗi, bootstrap CI, Grad-CAM sau này.
+- Chọn epoch tốt nhất bằng VALIDATION (cfg.selection_metric)
+- Ngưỡng phân loại chọn trên validation (Youden) rồi áp dụng cho test
 """
 from __future__ import annotations
 
@@ -66,7 +62,6 @@ def train_one_run(
     device: torch.device | None = None,
     logger: logging.Logger | None = None,
 ) -> dict:
-    """Huấn luyện và trả về một dòng kết quả (dict phẳng) để ghi vào CSV."""
     device = device or get_device()
     logger = logger or get_logger("train")
     set_seed(seed)

@@ -1,10 +1,7 @@
-"""Dự đoán và tính metric.
-
-Đặt file này tại: src/<package_name>/evaluate.py
-
+"""
 Metric không phụ thuộc ngưỡng: ROC-AUC, PR-AUC, sensitivity tại specificity cố định.
 Metric phụ thuộc ngưỡng (chỉ tính khi truyền `threshold`): sensitivity, specificity,
-precision, F1, balanced accuracy, confusion matrix. Ngưỡng nên chọn trên VALIDATION
+precision, F1, balanced accuracy, confusion matrix. threshold chọn trên VALIDATION
 (youden_threshold) rồi áp dụng nguyên cho test.
 """
 from __future__ import annotations
@@ -16,7 +13,7 @@ from sklearn.metrics import average_precision_score, confusion_matrix, roc_auc_s
 
 @torch.no_grad()
 def predict(model: torch.nn.Module, loader, device: torch.device) -> tuple[np.ndarray, np.ndarray]:
-    """Trả về (nhãn thật, xác suất ác tính) theo đúng thứ tự của loader."""
+    """Trả về (nhãn thật, xác suất ác tính)"""
     model.eval()
     ys, ps = [], []
     for x, y in loader:
@@ -25,15 +22,13 @@ def predict(model: torch.nn.Module, loader, device: torch.device) -> tuple[np.nd
         ys.append(y.numpy())
     return np.concatenate(ys), np.concatenate(ps)
 
-
 def youden_threshold(y_true: np.ndarray, y_prob: np.ndarray) -> float:
-    """Ngưỡng tối đa hóa (sensitivity + specificity - 1). Rơi về 0.5 nếu không xác định được."""
+    """Ngưỡng tối đa hóa (sensitivity + specificity - 1). return 0.5 nếu không xác định được."""
     if len(np.unique(y_true)) < 2:
         return 0.5
     fpr, tpr, thresholds = roc_curve(y_true, y_prob)
     thr = float(thresholds[np.argmax(tpr - fpr)])
     return thr if np.isfinite(thr) else 0.5
-
 
 def _safe_div(a: float, b: float) -> float:
     return float(a / b) if b > 0 else float("nan")
