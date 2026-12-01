@@ -59,7 +59,6 @@ def make_split(raw: pd.DataFrame, cfg: Config) -> pd.DataFrame:
         ignore_index=True,
     )
 
-
 def verify_split(df: pd.DataFrame) -> None:
     """Kiểm tra tính đúng đắn của split. Ném AssertionError nếu có vấn đề."""
     assert df["image_name"].is_unique, "image_name bị trùng"
